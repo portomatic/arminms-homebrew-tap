@@ -23,7 +23,7 @@ jobs:
             container:
               image: ghcr.io/homebrew/brew:main
               options: --privileged
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macos-26') && 't5aws-xcode27' || 't5aws-no-runner' }}
     container: ${{ fromJSON(toJSON(matrix.container)) }} # zizmor: ignore[unpinned-images]
     permissions:
       actions: read
