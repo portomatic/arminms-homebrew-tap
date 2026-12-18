@@ -2,6 +2,7 @@
 name: brew test-bot
 
 on:
+  workflow_dispatch: {}
   push:
     branches:
       - main
@@ -23,7 +24,7 @@ jobs:
             container:
               image: ghcr.io/homebrew/brew:main
               options: --privileged
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-26') && 't5host-8270533f1121089eab74-0' || 't5host-8270533f1121089eab74-parked' }}"
     container: ${{ fromJSON(toJSON(matrix.container)) }} # zizmor: ignore[unpinned-images]
     permissions:
       actions: read
